@@ -10,6 +10,20 @@ I created a simple Mobile Money Wallet using Java. It allows users to deposit, w
 **How to run:**
 javac *.java
 java WalletTest
+**output**
+Valid deposit: true
+Invalid deposit: false
+Wrong PIN withdrawal: false
+Successful withdrawal: true
+Transfer: true
+More than balance: false
+Over daily limit: false
+PIN change: true
+Invalid phone caught: Invalid phone number
+Ama Mensah (024****567): GHS 10700.00
+Kofi Boateng (020****321): GHS 100.00
+
+Process finished with exit code 0
 
 **Why is there no setBalance()?**
 
