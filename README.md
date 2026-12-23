@@ -128,3 +128,42 @@ Yaw sold GHS 10000.0
 Abena is on a fixed amount.
 
 Process finished with exit code 0
+
+## Question 4: Abstraction (Student Notification Service)
+
+I created a student notification service that sends notices by SMS, email and push notification.
+
+**How to run:**
+
+```
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+**Compiler error:**
+
+```
+new Notification("0241234567", "Hello");
+```
+
+**Explanation:**
+
+Notification is abstract, so an object cannot be created from it directly. It has methods with no body that each subclass must complete.
+
+**Why abstract class and interface?**
+
+Notification is an abstract class because all channels share the same fields and send() method. Schedulable is an interface because it is an extra ability that only some channels have. SMS and email can be scheduled, but push cannot.
+
+**Output:**
+SMS to 0241234567: Lectures start on Monday. (GHS 0.05)
+SMS to 0207654321: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA... (GHS 0.10)
+Email to student@ug.edu.gh: Your results are ready. (GHS 0.00)
+Push to tok_abc123456: Assignment due soon. (GHS 0.00)
+FAILED: invalid recipient 12345
+Total cost: GHS 0.15
+SMS to 0241234567 scheduled for 2027-01-10 09:00
+SMS to 0207654321 scheduled for 2027-01-10 09:00
+Email to student@ug.edu.gh scheduled for 2027-01-10 09:00
+```
+```
